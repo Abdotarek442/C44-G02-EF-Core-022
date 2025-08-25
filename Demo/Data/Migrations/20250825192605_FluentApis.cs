@@ -28,7 +28,7 @@ namespace Demo.Data.Migrations
                     DeptId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     DepartmentName = table.Column<string>(type: "varchar(20)", nullable: false),
-                    DateOfCreation = table.Column<DateOnly>(type: "date", nullable: true, computedColumnSql: "GETDATE())")
+                    DateOfCreation = table.Column<DateOnly>(type: "date", nullable: true, computedColumnSql: "GETDATE()")
                 },
                 constraints: table =>
                 {

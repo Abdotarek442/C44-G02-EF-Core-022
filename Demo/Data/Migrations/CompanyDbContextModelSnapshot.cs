@@ -33,7 +33,7 @@ namespace Demo.Data.Migrations
                     b.Property<DateOnly?>("DateOfCreation")
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("date")
-                        .HasComputedColumnSql("GETDATE())")
+                        .HasComputedColumnSql("GETDATE()")
                         .HasAnnotation("DataType", "Date");
 
                     b.Property<string>("Name")
@@ -79,7 +79,7 @@ namespace Demo.Data.Migrations
 
                     b.HasKey("EmpId");
 
-                    b.ToTable("Employees", (string)null);
+                    b.ToTable("Employees");
                 });
 #pragma warning restore 612, 618
         }

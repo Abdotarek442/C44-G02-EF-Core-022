@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Demo.Data.Migrations
 {
     [DbContext(typeof(CompanyDbContext))]
-    [Migration("20250825180058_FluentApis")]
+    [Migration("20250825192605_FluentApis")]
     partial class FluentApis
     {
         /// <inheritdoc />
@@ -36,7 +36,7 @@ namespace Demo.Data.Migrations
                     b.Property<DateOnly?>("DateOfCreation")
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("date")
-                        .HasComputedColumnSql("GETDATE())")
+                        .HasComputedColumnSql("GETDATE()")
                         .HasAnnotation("DataType", "Date");
 
                     b.Property<string>("Name")

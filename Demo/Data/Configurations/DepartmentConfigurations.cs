@@ -19,7 +19,7 @@ namespace Demo.Data.Configurations
             
             builder.Property(d => d.DateOfCreation)
                     .HasAnnotation("DataType", "Date")
-                    .HasComputedColumnSql("GETDATE())"); 
+                    .HasComputedColumnSql("GETDATE()"); 
 
             builder.Ignore(d => d.Serial);
            
