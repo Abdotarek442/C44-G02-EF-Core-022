@@ -1,0 +1,23 @@
+﻿using Demo.Data.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Reflection.Emit;
+
+namespace Demo.Data.Configurations
+{
+    internal class EmployeeConfigurations : IEntityTypeConfiguration<Employee>
+    {
+        public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Employee> builder)
+        {
+            
+            builder.HasKey(e => e.EmpId); //Pk , Identity consraint [1,1]
+
+            builder.Property<string>("EmpName"); //Create shadow property
+            //shadow property ==> exist table [Database] but not exist in the model
+            //modelBuilder.Entity<Employee>().Property(nameof(Employee.Name));
+            builder.Property(e => e.Name)
+                .HasColumnName("EmployeeName")
+                .HasColumnType("varchar(50)")
+                .IsRequired();
+        }
+    }
+}
