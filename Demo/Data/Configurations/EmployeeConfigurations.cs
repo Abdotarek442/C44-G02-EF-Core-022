@@ -28,6 +28,8 @@ namespace Demo.Data.Configurations
             //      .WithOne() 
             //      .HasForeignKey<Department>(d => d.DeptManagerId)
             //      .OnDelete(DeleteBehavior.Restrict);
+
+            builder.OwnsOne( e => e.EmpAddress , address => address.WithOwner() );
         }
     }
 }

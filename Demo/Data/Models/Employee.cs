@@ -30,8 +30,14 @@ namespace Demo.Data.Models
         [NotMapped] 
         public decimal NetSalary { get; set; }
 
-        public Department? ManagedDepartment { get; set; } // navigation Property [ Optional ]
+        // One - One [ Mandatory - Optional ]
+        public Department? ManagedDepartment { get; set; } // navigation Property [ Mandatory ]
         // Relationship [ one to one ]
+
+
+        //One - One [ Mandatory - Mandatory ]
+        public Address EmpAddress { get; set; } // Employee ==> owner of Address
+        // Cols of Address will be created in Employee Table
 
     }
 }
