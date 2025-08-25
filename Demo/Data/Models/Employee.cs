@@ -29,5 +29,9 @@ namespace Demo.Data.Models
 
         [NotMapped] 
         public decimal NetSalary { get; set; }
+
+        public Department? ManagedDepartment { get; set; } // navigation Property [ Optional ]
+        // Relationship [ one to one ]
+
     }
 }

@@ -18,6 +18,16 @@ namespace Demo.Data.Configurations
                 .HasColumnName("EmployeeName")
                 .HasColumnType("varchar(50)")
                 .IsRequired();
+
+            builder.HasOne( e => e.ManagedDepartment) // navigation property
+                   .WithOne(d => d.Manager) // navigation property
+                   .HasForeignKey<Department>( d => d.DeptManagerId)
+                   .OnDelete(DeleteBehavior.Restrict); // Restrict, Cascade, SetNull, NoAction
+
+            //builder.HasOne<Department>()
+            //      .WithOne() 
+            //      .HasForeignKey<Department>(d => d.DeptManagerId)
+            //      .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

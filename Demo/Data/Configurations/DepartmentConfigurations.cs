@@ -22,7 +22,17 @@ namespace Demo.Data.Configurations
                     .HasComputedColumnSql("GETDATE()"); 
 
             builder.Ignore(d => d.Serial);
-           
+
+            //builder.HasOne(d => d.Manager) // navigation property
+            //       .WithOne(e => e.ManagedDepartment) // navigation property
+            //       .HasForeignKey<Department>(d => d.DeptManagerId)
+            //       .OnDelete(DeleteBehavior.Restrict); // Restrict, Cascade, SetNull, NoAction
+
+            //builder.HasOne<Employee>()
+            //       .WithOne()
+            //       .HasForeignKey<Department>(d => d.DeptManagerId)
+            //       .OnDelete(DeleteBehavior.Restrict); // Restrict, Cascade, SetNull, NoAction
+
 
         }
     }
