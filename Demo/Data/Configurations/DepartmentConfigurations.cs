@@ -34,6 +34,12 @@ namespace Demo.Data.Configurations
             //       .OnDelete(DeleteBehavior.Restrict); // Restrict, Cascade, SetNull, NoAction
 
 
+
+            //builder.HasMany(d => d.Employees)
+            //    .WithOne(e => e.EmployeeDepartment)
+            //    .HasForeignKey(e => e.DepartmentId)
+            //    .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }

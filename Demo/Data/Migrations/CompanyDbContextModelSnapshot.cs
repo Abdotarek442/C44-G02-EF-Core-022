@@ -36,12 +36,18 @@ namespace Demo.Data.Migrations
                         .HasComputedColumnSql("GETDATE()")
                         .HasAnnotation("DataType", "Date");
 
+                    b.Property<int>("DeptManagerId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("varchar(20)")
                         .HasColumnName("DepartmentName");
 
                     b.HasKey("DeptId");
+
+                    b.HasIndex("DeptManagerId")
+                        .IsUnique();
 
                     b.ToTable("Departments", "Sales");
                 });
@@ -55,6 +61,9 @@ namespace Demo.Data.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EmpId"));
 
                     b.Property<int>("Age")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DepartmentId")
                         .HasColumnType("int");
 
                     b.Property<string>("Email")
@@ -79,7 +88,69 @@ namespace Demo.Data.Migrations
 
                     b.HasKey("EmpId");
 
+                    b.HasIndex("DepartmentId");
+
                     b.ToTable("Employees");
+                });
+
+            modelBuilder.Entity("Demo.Data.Models.Department", b =>
+                {
+                    b.HasOne("Demo.Data.Models.Employee", "Manager")
+                        .WithOne("ManagedDepartment")
+                        .HasForeignKey("Demo.Data.Models.Department", "DeptManagerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Manager");
+                });
+
+            modelBuilder.Entity("Demo.Data.Models.Employee", b =>
+                {
+                    b.HasOne("Demo.Data.Models.Department", "EmployeeDepartment")
+                        .WithMany("Employees")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.OwnsOne("Demo.Data.Models.Address", "EmpAddress", b1 =>
+                        {
+                            b1.Property<int>("EmployeeEmpId")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("City")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Country")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Street")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("EmployeeEmpId");
+
+                            b1.ToTable("Employees");
+
+                            b1.WithOwner()
+                                .HasForeignKey("EmployeeEmpId");
+                        });
+
+                    b.Navigation("EmpAddress")
+                        .IsRequired();
+
+                    b.Navigation("EmployeeDepartment");
+                });
+
+            modelBuilder.Entity("Demo.Data.Models.Department", b =>
+                {
+                    b.Navigation("Employees");
+                });
+
+            modelBuilder.Entity("Demo.Data.Models.Employee", b =>
+                {
+                    b.Navigation("ManagedDepartment");
                 });
 #pragma warning restore 612, 618
         }

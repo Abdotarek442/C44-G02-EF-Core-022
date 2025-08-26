@@ -30,6 +30,16 @@ namespace Demo.Data.Configurations
             //      .OnDelete(DeleteBehavior.Restrict);
 
             builder.OwnsOne( e => e.EmpAddress , address => address.WithOwner() );
+
+            builder.HasOne(e => e.EmployeeDepartment)
+                .WithMany(d => d.Employees)
+                .HasForeignKey(e => e.DepartmentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            //builder.HasOne<Department>() //If you delete the nav props
+            //    .WithMany()
+            //    .HasForeignKey(e => e.DepartmentId)
+            //    .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

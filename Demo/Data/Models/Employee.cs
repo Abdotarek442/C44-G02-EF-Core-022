@@ -31,13 +31,23 @@ namespace Demo.Data.Models
         public decimal NetSalary { get; set; }
 
         // One - One [ Mandatory - Optional ]
-        public Department? ManagedDepartment { get; set; } // navigation Property [ Mandatory ]
+        [InverseProperty(nameof(Department.Manager))] //Relationship 2 nav [Manager - ManagedDepartment]
+        public Department? ManagedDepartment { get; set; } // navigation Property [ Mandatory ] ==> Manager of Department
         // Relationship [ one to one ]
 
 
         //One - One [ Mandatory - Mandatory ]
         public Address EmpAddress { get; set; } // Employee ==> owner of Address
         // Cols of Address will be created in Employee Table
+
+
+        // One - Many  [ Mandatory - Mandatory ]
+
+        [InverseProperty(nameof(Department.Employees))] //Relationship 2 nav [Employees - EmployeeDepartment]
+        public Department EmployeeDepartment { get; set; } //navigatiion prop [One]
+
+        [ForeignKey(nameof(EmployeeDepartment))]
+        public int DepartmentId { get; set; }
 
     }
 }
