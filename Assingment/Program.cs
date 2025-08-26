@@ -1,10 +1,13 @@
-﻿namespace Assingment
+﻿using Assignment.Data;
+
+namespace Assingment
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            using ITIDbContext dbContext = new ITIDbContext();
+
         }
     }
 }
