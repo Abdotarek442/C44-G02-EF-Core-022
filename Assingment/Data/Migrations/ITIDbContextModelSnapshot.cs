@@ -63,7 +63,7 @@ namespace Assingment.Data.Migrations
                     b.Property<DateTime>("HiringDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Ins_Id")
+                    b.Property<int>("InstructorId")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -72,6 +72,8 @@ namespace Assingment.Data.Migrations
                         .HasColumnName("DeptName");
 
                     b.HasKey("Dept_Id");
+
+                    b.HasIndex("InstructorId");
 
                     b.ToTable("Departments");
                 });
@@ -103,11 +105,12 @@ namespace Assingment.Data.Migrations
                         .HasColumnName("InsName");
 
                     b.Property<decimal>("Salary")
-                        .HasColumnType("decimal(10,2)");
+                        .HasColumnType("decimal(10,2)")
+                        .HasAnnotation("DataType", "Currency");
 
                     b.HasKey("Ins_Id");
 
-                    b.ToTable("InstructorTable");
+                    b.ToTable("InstructorTable", (string)null);
                 });
 
             modelBuilder.Entity("Assignment.Data.Models.Student", b =>
@@ -170,6 +173,22 @@ namespace Assingment.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("CourseTopic");
+                });
+
+            modelBuilder.Entity("Assignment.Data.Models.Department", b =>
+                {
+                    b.HasOne("Assignment.Data.Models.Instructor", "Manager")
+                        .WithMany("Departments")
+                        .HasForeignKey("InstructorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Manager");
+                });
+
+            modelBuilder.Entity("Assignment.Data.Models.Instructor", b =>
+                {
+                    b.Navigation("Departments");
                 });
 
             modelBuilder.Entity("Assignment.Data.Models.Topic", b =>

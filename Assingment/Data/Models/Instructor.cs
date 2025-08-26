@@ -24,6 +24,8 @@ namespace Assignment.Data.Models
 
         public double HourRate { get; set; }
 
-        public int Dept_Id { get; set; }
+        public ICollection<Department> Departments { get; set; } = new HashSet<Department>();
+
+        public int Dept_Id { get; set; } //Work on Relation [Many - Many]
     }
 }

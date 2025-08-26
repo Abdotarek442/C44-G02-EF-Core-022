@@ -11,8 +11,9 @@ namespace Assignment.Data.Models
         [Required]
         [Column("DeptName", TypeName = "varchar(50)")]
         public string Name { get; set; }
-        [Required]
-        public int Ins_Id { get; set; }
+
+        public Instructor Manager { get; set; }
+        public int InstructorId { get; set; }
 
         public DateTime HiringDate { get; set; }
     }
