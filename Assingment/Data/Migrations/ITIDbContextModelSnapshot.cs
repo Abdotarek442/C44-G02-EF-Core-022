@@ -128,7 +128,7 @@ namespace Assingment.Data.Migrations
                     b.Property<int>("Age")
                         .HasColumnType("int");
 
-                    b.Property<int>("Dept_Id")
+                    b.Property<int>("DepartmentId")
                         .HasColumnType("int");
 
                     b.Property<string>("FName")
@@ -142,6 +142,8 @@ namespace Assingment.Data.Migrations
                         .HasColumnName("StudentLName");
 
                     b.HasKey("StudentId");
+
+                    b.HasIndex("DepartmentId");
 
                     b.ToTable("Students");
                 });
@@ -184,6 +186,22 @@ namespace Assingment.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Manager");
+                });
+
+            modelBuilder.Entity("Assignment.Data.Models.Student", b =>
+                {
+                    b.HasOne("Assignment.Data.Models.Department", "StudentDepartment")
+                        .WithMany("Students")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("StudentDepartment");
+                });
+
+            modelBuilder.Entity("Assignment.Data.Models.Department", b =>
+                {
+                    b.Navigation("Students");
                 });
 
             modelBuilder.Entity("Assignment.Data.Models.Instructor", b =>

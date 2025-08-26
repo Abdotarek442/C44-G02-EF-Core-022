@@ -16,5 +16,7 @@ namespace Assignment.Data.Models
         public int InstructorId { get; set; }
 
         public DateTime HiringDate { get; set; }
+
+        public ICollection<Student> Students { get; set; } = new HashSet<Student>();
     }
 }

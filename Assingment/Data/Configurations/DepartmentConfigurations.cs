@@ -15,7 +15,10 @@ namespace Assingment.Data.Configurations
                 .HasColumnName("DeptName")
                 .IsRequired();
 
-            
+            builder.HasMany( d => d.Students)
+                .WithOne( s => s.StudentDepartment )
+                .HasForeignKey( s => s.DepartmentId)
+                .OnDelete(DeleteBehavior.Restrict );
         }
     }
 }

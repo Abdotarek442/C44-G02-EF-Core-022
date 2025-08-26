@@ -21,8 +21,8 @@ namespace Assignment.Data.Models
         [Required]
         public int Age { get; set; }
 
-        [Required]
-        public int Dept_Id { get; set; }
+        public Department StudentDepartment { get; set; } //Nav prop
+        public int DepartmentId { get; set; }
 
     }
 }
